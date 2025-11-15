@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz 10 Pertanyaan</title>
+
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0d1117;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+  }
+
+  .quiz-box {
+    background: #161b22;
+    padding: 25px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 0 15px #000;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  #question {
+    font-size: 18px;
+    padding: 10px;
+    background: #0f1620;
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover { opacity: 0.8; }
+
+  .btn {
+    background: #238636;
+    color: white;
+  }
+
+  #result {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+    min-height: 30px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+  <h2>Game Quiz 10 Pertanyaan</h2>
+
+  <p id="question"></p>
+
+  <button class="btn" onclick="answer(1)" id="btn1"></button>
+  <button class="btn" onclick="answer(2)" id="btn2"></button>
+  <button class="btn" onclick="answer(3)" id="btn3"></button>
+  <button class="btn" onclick="answer(4)" id="btn4"></button>
+
+  <p id="result"></p>
+</div>
+
+<script>
+const quiz = [
+  { q: "1. Ibu kota Indonesia adalah?", a: ["Bandung","Surabaya","Jakarta","Medan"], correct: 3 },
+  { q: "2. Planet terbesar di Tata Surya?", a: ["Bumi","Mars","Jupiter","Venus"], correct: 3 },
+  { q: "3. Hasil dari 12 + 8 adalah?", a: ["18","20","22","24"], correct: 2 },
+  { q: "4. Hewan tercepat di darat adalah?", a: ["Singa","Cheetah","Kuda","Serigala"], correct: 2 },
+  { q: "5. Bahasa pemrograman untuk web adalah?", a: ["Python","JavaScript","C++","Java"], correct: 2 },
+  { q: "6. Warna primer adalah?", a: ["Merah, Kuning, Biru","Hitam","Putih","Emas"], correct: 1 },
+  { q: "7. Lambang kimia air adalah?", a: ["CO2","O2","H2O","NaCl"], correct: 3 },
+  { q: "8. Proklamasi Indonesia tahun?", a: ["1940","1945","1950","1965"], correct: 2 },
+  { q: "9. Mata uang Jepang adalah?", a: ["Won","Yen","Ringgit","Baht"], correct: 2 },
+  { q: "10. Hewan pemakan tumbuhan disebut?", a: ["Karnivora","Omnivora","Herbivora","Serangga"], correct: 3 }
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+  document.getElementById("question").innerHTML = quiz[index].q;
+  document.getElementById("btn1").innerHTML = quiz[index].a[0];
+  document.getElementById("btn2").innerHTML = quiz[index].a[1];
+  document.getElementById("btn3").innerHTML = quiz[index].a[2];
+  document.getElementById("btn4").innerHTML = quiz[index].a[3];
+  document.getElementById("result").innerHTML = "";
+}
+
+function answer(choice) {
+  if (choice === quiz[index].correct) {
+    score++;
+    document.getElementById("result").innerHTML = "✔ Jawaban Benar!";
+  } else {
+    document.getElementById("result").innerHTML = "✘ Salah!";
+  }
+
+  index++;
+
+  setTimeout(() => {
+    if (index < quiz.length) {
+      loadQuestion();
+    } else {
+      document.getElementById("question").innerHTML = "Quiz Selesai!";
+      document.getElementById("btn1").style.display = "none";
+      document.getElementById("btn2").style.display = "none";
+      document.getElementById("btn3").style.display = "none";
+      document.getElementById("btn4").style.display = "none";
+      document.getElementById("result").innerHTML = "Skor kamu: " + score + " / 10";
+    }
+  }, 800);
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
+
